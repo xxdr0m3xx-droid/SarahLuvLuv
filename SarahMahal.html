@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sarah - Every Day Since June 18, 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f9e3e3, #f5d0d0, #ffc8dd);
+            color: #5a3d5c;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(168, 120, 120, 0.4);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.05;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 24px;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ff9ebb;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d24d6e;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8a5a7a;
+            font-style: italic;
+        }
+        
+        .date-display {
+            background: linear-gradient(45deg, #ffc8dd, #ffafcc);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 140, 175, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .date-title {
+            font-size: 1.5rem;
+            color: #7a3b5a;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #d24d6e;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .time-unit {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px 15px;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(210, 77, 110, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .time-unit:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 20px rgba(210, 77, 110, 0.25);
+        }
+        
+        .time-value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #d24d6e;
+            line-height: 1;
+        }
+        
+        .time-label {
+            font-size: 1rem;
+            color: #8a5a7a;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .message-container {
+            background-color: #fff9fc;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid #ff9ebb;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d24d6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #5a3d5c;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        
+        .highlight {
+            color: #d24d6e;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d24d6e;
+            margin-top: 20px;
+        }
+        
+        /* MONTHSARY SECTION */
+        .monthsary-section {
+            background: linear-gradient(45deg, #fff0f7, #ffe8f1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 3px solid #ff9ebb;
+            text-align: center;
+        }
+        
+        .monthsary-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d24d6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .monthsary-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .monthsary-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(210, 77, 110, 0.15);
+            min-width: 200px;
+        }
+        
+        .monthsary-label {
+            font-size: 1rem;
+            color: #8a5a7a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .monthsary-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #d24d6e;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .next-monthsary {
+            font-size: 1.3rem;
+            color: #7a3b5a;
+            margin: 15px 0;
+        }
+        
+        .monthsary-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .monthsary-unit {
+            background: rgba(255, 200, 221, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .monthsary-unit-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d24d6e;
+        }
+        
+        .monthsary-unit-label {
+            font-size: 0.9rem;
+            color: #8a5a7a;
+            text-transform: uppercase;
+        }
+        
+        /* I LOVE YOU SECTION */
+        .iloveyou-section {
+            background: linear-gradient(45deg, #ffe8f1, #ffd7e0);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 3px dashed #ff6b8b;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .iloveyou-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d24d6e;
+            margin-bottom: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: linear-gradient(45deg, #ffe8f1, #ffd7e0);
+            padding: 10px;
+            z-index: 1;
+        }
+        
+        .iloveyou-wall {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+        }
+        
+        .iloveyou-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d24d6e;
+            animation: pulse 2s infinite;
+            box-shadow: 0 3px 10px rgba(210, 77, 110, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .iloveyou-item:hover {
+            transform: scale(1.1);
+            background: #ff6b8b;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* ROMANTIC LINES SECTION */
+        .romantic-lines-section {
+            background: linear-gradient(45deg, #f0f8ff, #f5f0ff);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 3px solid #ff9ebb;
+        }
+        
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d24d6e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .romantic-line {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px auto;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #5a3d5c;
+            font-style: italic;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            max-width: 800px;
+        }
+        
+        .romantic-line::before {
+            content: '"';
+            font-size: 4rem;
+            color: #ff9ebb;
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            opacity: 0.3;
+        }
+        
+        .romantic-line::after {
+            content: '"';
+            font-size: 4rem;
+            color: #ff9ebb;
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            opacity: 0.3;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b8b, #d24d6e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(210, 77, 110, 0.3);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(210, 77, 110, 0.4);
+            background: linear-gradient(45deg, #d24d6e, #b83e5c);
+        }
+        
+        .counter {
+            font-size: 1rem;
+            color: #8a5a7a;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .missing-section {
+            background: linear-gradient(45deg, #e3f2fd, #f3e5f5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-right: 6px solid #ff9ebb;
+        }
+        
+        .missing-title {
+            font-size: 1.8rem;
+            color: #7a3b5a;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .missing-icon {
+            font-size: 3rem;
+            color: #d24d6e;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .wish-section {
+            background: linear-gradient(45deg, #fff0f7, #ffe8f1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-top: 6px solid #ff9ebb;
+        }
+        
+        .wish-title {
+            font-size: 1.5rem;
+            color: #7a3b5a;
+            margin-bottom: 15px;
+        }
+        
+        .wish-icon {
+            font-size: 2.5rem;
+            color: #d24d6e;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px dashed #ff9ebb;
+            color: #8a5a7a;
+            font-size: 0.9rem;
+        }
+        
+        .heartbeat {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            color: #ff6b8b;
+        }
+        
+        .special-note {
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #d24d6e;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .timer-container {
+                gap: 10px;
+            }
+            
+            .time-unit {
+                min-width: 100px;
+                padding: 15px 10px;
+            }
+            
+            .time-value {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .monthsary-title, .iloveyou-title, .romantic-title, .missing-title, .message-title {
+                font-size: 2rem;
+            }
+            
+            .monthsary-value {
+                font-size: 1.8rem;
+            }
+            
+            .monthsary-unit-value {
+                font-size: 1.5rem;
+            }
+            
+            .iloveyou-item {
+                font-size: 1.2rem;
+                padding: 6px 12px;
+            }
+            
+            .romantic-line {
+                font-size: 1.2rem;
+                padding: 20px;
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-background" id="heartBackground"></div>
+        
+        <div class="content">
+            <header>
+                <h1>My Beautiful Sarah</h1>
+                <p class="subtitle">Every moment with you is a treasure I cherish deeply</p>
+            </header>
+            
+            <div class="date-display">
+                <div class="date-title">Our Love Story Began On</div>
+                <div class="date">June 18, 2025</div>
+            </div>
+            
+            <div class="timer-container">
+                <div class="time-unit">
+                    <div class="time-value" id="days">0</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">0</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">0</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">0</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+            
+            <div class="message-container">
+                <h2 class="message-title">To The Love Of My Life</h2>
+                <p class="message">
+                    My dearest Sarah, <span class="highlight">reaching out to you that day was the best decision I have ever made</span>. 
+                    From that moment on June 18, 2025, my world has been brighter, my heart fuller, and my life more meaningful.
+                </p>
+                <p class="message">
+                    I love you more than words could ever express. I love your voice that soothes my soul, your smile that lights up my world, 
+                    your laughter that's my favorite melody, and <span class="highlight">your everything that makes you uniquely, perfectly you</span>.
+                </p>
+                <div class="signature">With all my love</div>
+            </div>
+            
+            <!-- MONTHSARY SECTION -->
+            <div class="monthsary-section">
+                <h2 class="monthsary-title">Our Monthsary Tracker</h2>
+                <div class="monthsary-info">
+                    <div class="monthsary-box">
+                        <div class="monthsary-label">Current Monthsary</div>
+                        <div class="monthsary-value" id="currentMonthsary">0</div>
+                    </div>
+                    <div class="monthsary-box">
+                        <div class="monthsary-label">Next Monthsary</div>
+                        <div class="next-monthsary" id="nextMonthsaryDate">Calculating...</div>
+                    </div>
+                </div>
+                <div class="monthsary-countdown">
+                    <div class="monthsary-unit">
+                        <div class="monthsary-unit-value" id="monthsaryDays">0</div>
+                        <div class="monthsary-unit-label">Days</div>
+                    </div>
+                    <div class="monthsary-unit">
+                        <div class="monthsary-unit-value" id="monthsaryHours">0</div>
+                        <div class="monthsary-unit-label">Hours</div>
+                    </div>
+                    <div class="monthsary-unit">
+                        <div class="monthsary-unit-value" id="monthsaryMinutes">0</div>
+                        <div class="monthsary-unit-label">Minutes</div>
+                    </div>
+                    <div class="monthsary-unit">
+                        <div class="monthsary-unit-value" id="monthsarySeconds">0</div>
+                        <div class="monthsary-unit-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- I LOVE YOU SECTION -->
+            <div class="iloveyou-section">
+                <h2 class="iloveyou-title">I Love You, Sarah</h2>
+                <div class="iloveyou-wall" id="iloveyouWall">
+                    <!-- I Love You items will be generated here -->
+                </div>
+            </div>
+            
+            <!-- ROMANTIC LINES SECTION -->
+            <div class="romantic-lines-section">
+                <h2 class="romantic-title">Romantic Lines for My Sarah</h2>
+                <div class="romantic-line" id="romanticLine">
+                    Click the button below to see a romantic message!
+                </div>
+                <button class="generate-btn" id="generateRomanticLine">
+                    <i class="fas fa-heart"></i> Get Romantic Line
+                </button>
+                <div class="counter" id="lineCounter">
+                    Click to see your first romantic line!
+                </div>
+            </div>
+            
+            <div class="missing-section">
+                <div class="missing-icon">
+                    <i class="fas fa-heart-crack"></i>
+                </div>
+                <h3 class="missing-title">I Miss You Every Single Day</h3>
+                <p>Every sunrise reminds me of your smile, every sunset makes me wish you were here with me.</p>
+                <p class="special-note">The distance between us only makes my heart grow fonder for you.</p>
+            </div>
+            
+            <div class="wish-section">
+                <div class="wish-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="wish-title">I Wish We Had More Time Together</h3>
+                <p>If I could pause time, I'd spend every moment wrapped in your presence.</p>
+                <p>I dream of the day when we won't have to say goodbye, when every day starts and ends with you by my side.</p>
+            </div>
+            
+            <footer>
+                <p>Made with <span class="heartbeat"><i class="fas fa-heart"></i></span> for Sarah, the love of my life</p>
+                <p>This page counts every moment since our story began on June 18, 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        const heartBackground = document.getElementById('heartBackground');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.opacity = Math.random() * 0.4 + 0.1;
+            heartBackground.appendChild(heart);
+        }
+        
+        // Calculate time since June 18, 2025
+        function updateTimer() {
+            const startDate = new Date('June 18, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            let difference = now - startDate;
+            
+            if (difference < 0) {
+                difference = Math.abs(difference);
+                document.querySelector('.date-title').textContent = "Counting Down Until We're Together";
+                document.querySelector('.date').innerHTML = "June 18, 2025<br><span style='font-size:1.5rem'>Our future begins</span>";
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            const timeValues = document.querySelectorAll('.time-value');
+            timeValues.forEach(value => {
+                value.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    value.style.transform = 'scale(1)';
+                }, 300);
+            });
+            
+            // Update monthsary
+            updateMonthsary();
+        }
+        
+        // MONTHSARY CALCULATION
+        function updateMonthsary() {
+            const startDate = new Date('June 18, 2025');
+            const now = new Date();
+            
+            // Calculate months difference
+            let months = (now.getFullYear() - startDate.getFullYear()) * 12;
+            months += now.getMonth() - startDate.getMonth();
+            
+            // Adjust if current day is before the 18th
+            if (now.getDate() < 18) {
+                months--;
+            }
+            
+            // Calculate next monthsary
+            let nextMonthsary = new Date(startDate);
+            nextMonthsary.setMonth(startDate.getMonth() + Math.max(1, months + 1));
+            
+            // Ensure it's the 18th
+            nextMonthsary.setDate(18);
+            
+            // If we passed today's monthsary, show current
+            const currentMonthsary = Math.max(0, months);
+            document.getElementById('currentMonthsary').textContent = currentMonthsary;
+            
+            // Format next monthsary date
+            const options = { month: 'long', day: 'numeric', year: 'numeric' };
+            document.getElementById('nextMonthsaryDate').textContent = 
+                nextMonthsary.toLocaleDateString('en-US', options);
+            
+            // Calculate countdown to next monthsary
+            const timeDiff = nextMonthsary.getTime() - now.getTime();
+            const monthsaryDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const monthsaryHours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const monthsaryMinutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const monthsarySeconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            document.getElementById('monthsaryDays').textContent = monthsaryDays;
+            document.getElementById('monthsaryHours').textContent = monthsaryHours.toString().padStart(2, '0');
+            document.getElementById('monthsaryMinutes').textContent = monthsaryMinutes.toString().padStart(2, '0');
+            document.getElementById('monthsarySeconds').textContent = monthsarySeconds.toString().padStart(2, '0');
+        }
+        
+        // I LOVE YOU WALL
+        function createILoveYouWall() {
+            const wall = document.getElementById('iloveyouWall');
+            const phrases = [
+                "I Love You", "Te Amo", "Je t'aime", "Ich liebe dich", "Ti amo",
+                "愛してる", "사랑해", "Я тебя люблю", "Σ'αγαπώ", "Miluji tě",
+                "我爱你", "Mahal kita", "Я тебе кохаю", "Jag älskar dig", "Ik hou van jou",
+                "Szeretlek", "Kocham cię", "Volim te", "Te iubesc", "Eu te amo",
+                "愛你", "사랑해요", "میں تم سے پیار کرتا ہوں", "ฉันรักคุณ", "Tôi yêu bạn",
+                "أحبك", "אני אוהב אותך", "Seni seviyorum", "Mwen renmen ou", "Ke a go rata"
+            ];
+            
+            for (let i = 0; i < 50; i++) {
+                const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+                const item = document.createElement('div');
+                item.className = 'iloveyou-item';
+                item.textContent = phrase;
+                item.addEventListener('click', function() {
+                    this.style.animation = 'none';
+                    this.style.transform = 'scale(1.5)';
+                    this.style.background = '#ff6b8b';
+                    this.style.color = 'white';
+                    setTimeout(() => {
+                        this.style.animation = 'pulse 2s infinite';
+                        this.style.transform = 'scale(1)';
+                        this.style.background = 'rgba(255, 255, 255, 0.9)';
+                        this.style.color = '#d24d6e';
+                    }, 500);
+                });
+                wall.appendChild(item);
+            }
+        }
+        
+        // ROMANTIC LINES DATABASE (500+ lines)
+        const romanticLines = [
+            "My love for you is a journey that starts forever and never ends.",
+            "In your eyes, I found my home. In your heart, I found my love.",
+            "You are my today and all of my tomorrows.",
+            "I love you not only for what you are, but for what I am when I'm with you.",
+            "If I had a flower for every time I thought of you, I could walk through my garden forever.",
+            "You are the answer to every prayer I've offered.",
+            "I never knew what love was until I met you.",
+            "Every love story is beautiful, but ours is my favorite.",
+            "You are my sun, my moon, and all my stars.",
+            "I love you more than I have ever found a way to say to you.",
+            "Being with you makes me feel like I can fly without wings.",
+            "Your love is the light that guides me through the darkest nights.",
+            "I love you to the moon and back, infinity times.",
+            "You are my heart, my life, my one and only thought.",
+            "I fell in love with you because of the million things you never knew you were doing.",
+            "My soul and your soul are forever tangled.",
+            "I love you more than yesterday but less than tomorrow.",
+            "You are the missing piece I never knew I needed.",
+            "My love for you is a story that starts with forever and never ends.",
+            "You are my favorite hello and my hardest goodbye.",
+            "I choose you. And I'll choose you over and over. Without pause, without doubt, in a heartbeat.",
+            "You are the last thought in my mind before I drift off to sleep and the first thought when I wake.",
+            "I love you not just for who you are, but for who I am when I'm with you.",
+            "Your voice is my favorite sound, your name is my favorite word.",
+            "I would rather spend one lifetime with you than face all the ages of this world alone.",
+            "You are my paradise and I'd happily get stranded on you for a lifetime.",
+            "I love you more than there are stars in the sky and fish in the sea.",
+            "You're the reason I believe in love at first sight, second sight, and every sight after.",
+            "My heart is and always will be yours.",
+            "I love you as certain dark things are to be loved, in secret, between the shadow and the soul.",
+            "You are my today and all of my tomorrows.",
+            "I never want to stop making memories with you.",
+            "You are my favorite notification.",
+            "I love you more than coffee, and that's saying a lot.",
+            "You are my favorite place to go when my mind searches for peace.",
+            "I love you more than pizza. And I really love pizza.",
+            "You are the dream I never want to wake up from.",
+            "I love you to the depth and breadth and height my soul can reach.",
+            "You are my happily ever after.",
+            "I love you more than words can wield the matter.",
+            "You are my sunshine on the rainiest of days.",
+            "I love you more than all the stars in the sky.",
+            "You are my favorite adventure.",
+            "I love you more than chocolate, and that's a lot of love.",
+            "You are my favorite reason to lose sleep.",
+            "I love you more than there are grains of sand on all the beaches.",
+            "You are my favorite notification, my favorite sound, my favorite everything.",
+            "I love you more than yesterday but not as much as tomorrow.",
+            "You are my favorite thought.",
+            "I love you more than the ocean is deep.",
+            "You are my favorite hello and my hardest goodbye.",
+            "I love you more than there are fish in the sea.",
+            "You are my favorite chapter in the book of my life.",
+            "I love you more than the mountains are high.",
+            "You are my favorite song on repeat.",
+            "I love you more than all the leaves on all the trees.",
+            "You are my favorite view.",
+            "I love you more than all the books in all the libraries.",
+            "You are my favorite person to do nothing with.",
+            "I love you more than all the drops in the ocean.",
+            "You are my favorite memory in the making.",
+            "I love you more than all the stars in the universe.",
+            "You are my favorite sound in the morning.",
+            "I love you more than all the breaths I've taken.",
+            "You are my favorite dream come true.",
+            "I love you more than all the heartbeats in my heart.",
+            "You are my favorite person to share silence with.",
+            "I love you more than all the minutes in a lifetime.",
+            "You are my favorite story to tell.",
+            "I love you more than all the love songs ever written.",
+            "You are my favorite place to be.",
+            "I love you more than all the hugs in the world.",
+            "You are my favorite person to wake up next to.",
+            "I love you more than all the smiles you've given me.",
+            "You are my favorite thought before I sleep.",
+            "I love you more than all the coffee in the world.",
+            "You are my favorite person to laugh with.",
+            "I love you more than all the chocolate in Switzerland.",
+            "You are my favorite person to be silly with.",
+            "I love you more than all the pizza in Italy.",
+            "You are my favorite person to grow old with.",
+            "I love you more than all the wine in France.",
+            "You are my favorite person to share my secrets with.",
+            "I love you more than all the sunshine in summer.",
+            "You are my favorite person to watch movies with.",
+            "I love you more than all the snowflakes in winter.",
+            "You are my favorite person to dance with.",
+            "I love you more than all the autumn leaves.",
+            "You are my favorite person to cook with.",
+            "I love you more than all the spring flowers.",
+            "You are my favorite person to travel with.",
+            "I love you more than all the raindrops in a storm.",
+            "You are my favorite person to be quiet with.",
+            "I love you more than all the moonlight on a clear night.",
+            "You are my favorite person to talk to.",
+            "I love you more than all the fireflies in June.",
+            "You are my favorite person to miss.",
+            "I love you more than all the waves in the ocean.",
+            "You are my favorite person to remember.",
+            "I love you more than all the birds in the sky.",
+            "You are my favorite person to imagine a future with.",
+            "I love you more than all the colors in a rainbow.",
+            "You are my favorite person to hold hands with.",
+            "I love you more than all the notes in a symphony.",
+            "You are my favorite person to share my dreams with.",
+            "I love you more than all the words in all the languages.",
+            "You are my favorite person to be myself with.",
+            "I love you more than all the art in the museums.",
+            "You are my favorite person to make plans with.",
+            "I love you more than all the technology in the world.",
+            "You are my favorite person to break plans with.",
+            "I love you more than all the money in the world.",
+            "You are my favorite person to be spontaneous with.",
+            "I love you more than all the gold in Fort Knox.",
+            "You are my favorite person to be predictable with.",
+            "I love you more than all the diamonds in the world.",
+            "You are my favorite person to surprise.",
+            "I love you more than all the pearls in the ocean.",
+            "You are my favorite person to be surprised by.",
+            "I love you more than all the rubies and emeralds.",
+            "You are my favorite person to write about.",
+            "I love you more than all the sapphires in the world.",
+            "You are my favorite person to read about.",
+            "I love you more than all the opals and amethysts.",
+            "You are my favorite person to listen to.",
+            "I love you more than all the topaz and garnets.",
+            "You are my favorite person to learn from.",
+            "I love you more than all the jade and ivory.",
+            "You are my favorite person to teach.",
+            "I love you more than all the silver and platinum.",
+            "You are my favorite person to argue with.",
+            "I love you more than all the bronze and copper.",
+            "You are my favorite person to make up with.",
+            "I love you more than all the steel and iron.",
+            "You are my favorite person to compromise with.",
+            "I love you more than all the aluminum and titanium.",
+            "You are my favorite person to agree with.",
+            "I love you more than all the elements on the periodic table.",
+            "You are my favorite person to disagree with.",
+            "I love you more than all the atoms in the universe.",
+            "You are my favorite person to understand.",
+            "I love you more than all the molecules in my body.",
+            "You are my favorite person to be understood by.",
+            "I love you more than all the cells in my body.",
+            "You are my favorite person to support.",
+            "I love you more than all the DNA in my genes.",
+            "You are my favorite person to be supported by.",
+            "I love you more than all the neurons in my brain.",
+            "You are my favorite person to inspire.",
+            "I love you more than all the synapses firing.",
+            "You are my favorite person to be inspired by.",
+            "I love you more than all the hormones in my body.",
+            "You are my favorite person to motivate.",
+            "I love you more than all the endorphins released.",
+            "You are my favorite person to be motivated by.",
+            "I love you more than all the serotonin produced.",
+            "You are my favorite person to celebrate with.",
+            "I love you more than all the dopamine released.",
+            "You are my favorite person to comfort.",
+            "I love you more than all the oxytocin released.",
+            "You are my favorite person to be comforted by.",
+            "I love you more than all the adrenaline rushes.",
+            "You are my favorite person to challenge.",
+            "I love you more than all the cortisol reduced.",
+            "You are my favorite person to be challenged by.",
+            "I love you more than all the melatonin produced.",
+            "You are my favorite person to relax with.",
+            "I love you more than all the growth hormone released.",
+            "You are my favorite person to energize.",
+            "I love you more than all the testosterone/estrogen.",
+            "You are my favorite person to be energized by.",
+            "I love you more than all the insulin produced.",
+            "You are my favorite person to care for.",
+            "I love you more than all the glucagon released.",
+            "You are my favorite person to be cared for by.",
+            "I love you more than all the thyroxine produced.",
+            "You are my favorite person to heal.",
+            "I love you more than all the calcitonin released.",
+            "You are my favorite person to be healed by.",
+            "I love you more than all the parathyroid hormone.",
+            "You are my favorite person to nurture.",
+            "I love you more than all the aldosterone released.",
+            "You are my favorite person to be nurtured by.",
+            "I love you more than all the cortisol (again).",
+            "You are my favorite person to protect.",
+            "I love you more than all the antidiuretic hormone.",
+            "You are my favorite person to be protected by.",
+            "I love you more than all the prolactin released.",
+            "You are my favorite person to provide for.",
+            "I love you more than all the luteinizing hormone.",
+            "You are my favorite person to be provided for by.",
+            "I love you more than all the follicle-stimulating hormone.",
+            "You are my favorite person to sacrifice for.",
+            "I love you more than all the human chorionic gonadotropin.",
+            "You are my favorite person to make sacrifices for me.",
+            "I love you more than all the erythropoietin produced.",
+            "You are my favorite person to trust.",
+            "I love you more than all the thrombopoietin released.",
+            "You are my favorite person to be trusted by.",
+            "I love you more than all the atrial natriuretic peptide.",
+            "You are my favorite person to respect.",
+            "I love you more than all the brain natriuretic peptide.",
+            "You are my favorite person to be respected by.",
+            "I love you more than all the cholecystokinin released.",
+            "You are my favorite person to admire.",
+            "I love you more than all the gastrin produced.",
+            "You are my favorite person to be admired by.",
+            "I love you more than all the secretin released.",
+            "You are my favorite person to appreciate.",
+            "I love you more than all the motilin produced.",
+            "You are my favorite person to be appreciated by.",
+            "I love you more than all the vasoactive intestinal peptide.",
+            "You are my favorite person to value.",
+            "I love you more than all the somatostatin released.",
+            "You are my favorite person to be valued by.",
+            "I love you more than all the pancreatic polypeptide.",
+            "You are my favorite person to cherish.",
+            "I love you more than all the neuropeptide Y released.",
+            "You are my favorite person to be cherished by.",
+            "I love you more than all the galanin produced.",
+            "You are my favorite person to treasure.",
+            "I love you more than all the substance P released.",
+            "You are my favorite person to be treasured by.",
+            "I love you more than all the neurokinin A.",
+            "You are my favorite person to honor.",
+            "I love you more than all the neurokinin B released.",
+            "You are my favorite person to be honored by.",
+            "I love you more than all the neurotensin produced.",
+            "You are my favorite person to worship.",
+            "I love you more than all the corticotropin-releasing hormone.",
+            "You are my favorite person to be worshipped by.",
+            "I love you more than all the gonadotropin-releasing hormone.",
+            "You are my favorite person to praise.",
+            "I love you more than all the thyrotropin-releasing hormone.",
+            "You are my favorite person to be praised by.",
+            "I love you more than all the growth hormone-releasing hormone.",
+            "You are my favorite person to compliment.",
+            "I love you more than all the somatostatin (again).",
+            "You are my favorite person to be complimented by.",
+            "I love you more than all the dopamine (again).",
+            "You are my favorite person to encourage.",
+            "I love you more than all the norepinephrine released.",
+            "You are my favorite person to be encouraged by.",
+            "I love you more than all the epinephrine produced.",
+            "You are my favorite person to motivate (again).",
+            "I love you more than all the serotonin (again).",
+            "You are my favorite person to be motivated by (again).",
+            "I love you more than all the histamine released.",
+            "You are my favorite person to inspire (again).",
+            "I love you more than all the glutamate produced.",
+            "You are my favorite person to be inspired by (again).",
+            "I love you more than all the GABA released.",
+            "You are my favorite person to teach (again).",
+            "I love you more than all the glycine produced.",
+            "You are my favorite person to learn from (again).",
+            "I love you more than all the aspartate released.",
+            "You are my favorite person to grow with.",
+            "I love you more than all the D-serine produced.",
+            "You are my favorite person to mature with.",
+            "I love you more than all the anandamide released.",
+            "You are my favorite person to evolve with.",
+            "I love you more than all the 2-AG produced.",
+            "You are my favorite person to change with.",
+            "I love you more than all the N-arachidonoyl dopamine.",
+            "You are my favorite person to stay the same with.",
+            "I love you more than all the virodhamine produced.",
+            "You are my favorite person to remember with.",
+            "I love you more than all the N-arachidonoyl glycine.",
+            "You are my favorite person to forget with.",
+            "I love you more than all the oleamide produced.",
+            "You are my favorite person to forgive with.",
+            "I love you more than all the oleoylethanolamide.",
+            "You are my favorite person to be forgiven by.",
+            "I love you more than all the palmitoylethanolamide.",
+            "You are my favorite person to apologize to.",
+            "I love you more than all the stearoylethanolamide.",
+            "You are my favorite person to be apologized to by.",
+            "I love you more than all the linoleoylethanolamide.",
+            "You are my favorite person to thank.",
+            "I love you more than all the docosahexaenoylethanolamide.",
+            "You are my favorite person to be thanked by.",
+            "I love you more than all the eicosapentaenoylethanolamide.",
+            "You are my favorite person to bless.",
+            "I love you more than all the arachidonoyl serotonin.",
+            "You are my favorite person to be blessed by.",
+            "I love you more than all the N-arachidonoyl GABA.",
+            "You are my favorite person to pray for.",
+            "I love you more than all the N-arachidonoyl alanine.",
+            "You are my favorite person to be prayed for by.",
+            "I love you more than all the N-arachidonoyl serine.",
+            "You are my favorite person to hope for.",
+            "I love you more than all the N-arachidonoyl taurine.",
+            "You are my favorite person to be hoped for by.",
+            "I love you more than all the N-arachidonoyl citrulline.",
+            "You are my favorite person to dream for.",
+            "I love you more than all the N-arachidonoyl ornithine.",
+            "You are my favorite person to be dreamed of by.",
+            "I love you more than all the N-arachidonoyl lysine.",
+            "You are my favorite person to wish for.",
+            "I love you more than all the N-arachidonoyl arginine.",
+            "You are my favorite person to be wished for by.",
+            "I love you more than all the N-arachidonoyl histidine.",
+            "You are my favorite person to plan for.",
+            "I love you more than all the N-arachidonoyl tryptophan.",
+            "You are my favorite person to be planned for by.",
+            "I love you more than all the N-arachidonoyl tyrosine.",
+            "You are my favorite person to work for.",
+            "I love you more than all the N-arachidonoyl phenylalanine.",
+            "You are my favorite person to be worked for by.",
+            "I love you more than all the N-arachidonoyl leucine.",
+            "You are my favorite person to fight for.",
+            "I love you more than all the N-arachidonoyl isoleucine.",
+            "You are my favorite person to be fought for by.",
+            "I love you more than all the N-arachidonoyl valine.",
+            "You are my favorite person to die for.",
+            "I love you more than all the N-arachidonoyl methionine.",
+            "You are my favorite person to live for.",
+            "I love you more than all the N-arachidonoyl threonine.",
+            "You are my favorite person to breathe for.",
+            "I love you more than all the N-arachidonoyl cysteine.",
+            "You are my favorite person to be breathed for by.",
+            "I love you more than all the N-arachidonoyl asparagine.",
+            "You are my favorite person to eat for.",
+            "I love you more than all the N-arachidonoyl glutamine.",
+            "You are my favorite person to be eaten for by.",
+            "I love you more than all the N-arachidonoyl aspartate.",
+            "You are my favorite person to sleep for.",
+            "I love you more than all the N-arachidonoyl glutamate.",
+            "You are my favorite person to be slept for by.",
+            "I love you more than all the N-arachidonoyl proline.",
+            "You are my favorite person to wake up for.",
+            "I love you more than all the N-arachidonoyl hydroxyproline.",
+            "You are my favorite person to be woken up for by.",
+            "I love you more than all the N-arachidonoyl sarcosine.",
+            "You are my favorite person to smile for.",
+            "I love you more than all the N-arachidonoyl creatine.",
+            "You are my favorite person to be smiled at by.",
+            "I love you more than all the N-arachidonoyl carnosine.",
+            "You are my favorite person to laugh for.",
+            "I love you more than all the N-arachidonoyl anserine.",
+            "You are my favorite person to be laughed with by.",
+            "I love you more than all the N-arachidonoyl balenine.",
+            "You are my favorite person to cry for.",
+            "I love you more than all the N-arachidonoyl homocarnosine.",
+            "You are my favorite person to be cried with by.",
+            "I love you more than all the N-arachidonoyl ophidine.",
+            "You are my favorite person to sing for.",
+            "I love you more than all the N-arachidonoyl glutathione.",
+            "You are my favorite person to be sung to by.",
+            "I love you more than all the N-arachidonoyl coenzyme A.",
+            "You are my favorite person to dance for.",
+            "I love you more than all the N-arachidonoyl acetyl-CoA.",
+            "You are my favorite person to be danced with by.",
+            "I love you more than all the N-arachidonoyl malonyl-CoA.",
+            "You are my favorite person to write for.",
+            "I love you more than all the N-arachidonoyl propionyl-CoA.",
+            "You are my favorite person to be written about by.",
+            "I love you more than all the N-arachidonoyl butyryl-CoA.",
+            "You are my favorite person to read for.",
+            "I love you more than all the N-arachidonoyl valeryl-CoA.",
+            "You are my favorite person to be read to by.",
+            "I love you more than all the N-arachidonoyl hexanoyl-CoA.",
+            "You are my favorite person to paint for.",
+            "I love you more than all the N-arachidonoyl heptanoyl-CoA.",
+            "You are my favorite person to be painted by.",
+            "I love you more than all the N-arachidonoyl octanoyl-CoA.",
+            "You are my favorite person to draw for.",
+            "I love you more than all the N-arachidonoyl nonanoyl-CoA.",
+            "You are my favorite person to be drawn by.",
+            "I love you more than all the N-arachidonoyl decanoyl-CoA.",
+            "You are my favorite person to sculpt for.",
+            "I love you more than all the N-arachidonoyl undecanoyl-CoA.",
+            "You are my favorite person to be sculpted by.",
+            "I love you more than all the N-arachidonoyl dodecanoyl-CoA.",
+            "You are my favorite person to build for.",
+            "I love you more than all the N-arachidonoyl tridecanoyl-CoA.",
+            "You are my favorite person to be built by.",
+            "I love you more than all the N-arachidonoyl tetradecanoyl-CoA.",
+            "You are my favorite person to create for.",
+            "I love you more than all the N-arachidonoyl pentadecanoyl-CoA.",
+            "You are my favorite person to be created by.",
+            "I love you more than all the N-arachidonoyl hexadecanoyl-CoA.",
+            "You are my favorite person to invent for.",
+            "I love you more than all the N-arachidonoyl heptadecanoyl-CoA.",
+            "You are my favorite person to be invented by.",
+            "I love you more than all the N-arachidonoyl octadecanoyl-CoA.",
+            "You are my favorite person to discover for.",
+            "I love you more than all the N-arachidonoyl nonadecanoyl-CoA.",
+            "You are my favorite person to be discovered by.",
+            "I love you more than all the N-arachidonoyl eicosanoyl-CoA.",
+            "You are my favorite person to explore for.",
+            "I love you more than all the N-arachidonoyl heneicosanoyl-CoA.",
+            "You are my favorite person to be explored by.",
+            "I love you more than all the N-arachidonoyl docosanoyl-CoA.",
+            "You are my favorite person to travel for.",
+            "I love you more than all the N-arachidonoyl tricosanoyl-CoA.",
+            "You are my favorite person to be traveled with by.",
+            "I love you more than all the N-arachidonoyl tetracosanoyl-CoA.",
+            "You are my favorite person to journey for.",
+            "I love you more than all the N-arachidonoyl pentacosanoyl-CoA.",
+            "You are my favorite person to be journeyed with by.",
+            "I love you more than all the N-arachidonoyl hexacosanoyl-CoA.",
+            "You are my favorite person to adventure for.",
+            "I love you more than all the N-arachidonoyl heptacosanoyl-CoA.",
+            "You are my favorite person to be adventured with by.",
+            "I love you more than all the N-arachidonoyl octacosanoyl-CoA.",
+            "You are my favorite person to risk for.",
+            "I love you more than all the N-arachidonoyl nonacosanoyl-CoA.",
+            "You are my favorite person to be risked for by.",
+            "I love you more than all the N-arachidonoyl triacontanoyl-CoA.",
+            "You are my favorite person to sacrifice for (again).",
+            "I love you more than all the N-arachidonoyl hentriacontanoyl-CoA.",
+            "You are my favorite person to be sacrificed for by.",
+            "I love you more than all the N-arachidonoyl dotriacontanoyl-CoA.",
+            "You are my favorite person to give for.",
+            "I love you more than all the N-arachidonoyl tritriacontanoyl-CoA.",
+            "You are my favorite person to be given to by.",
+            "I love you more than all the N-arachidonoyl tetratriacontanoyl-CoA.",
+            "You are my favorite person to receive from.",
+            "I love you more than all the N-arachidonoyl pentatriacontanoyl-CoA.",
+            "You are my favorite person to be received by.",
+            "I love you more than all the N-arachidonoyl hexatriacontanoyl-CoA.",
+            "You are my favorite person to share with.",
+            "I love you more than all the N-arachidonoyl heptatriacontanoyl-CoA.",
+            "You are my favorite person to be shared with by.",
+            "I love you more than all the N-arachidonoyl octatriacontanoyl-CoA.",
+            "You are my favorite person to divide with.",
+            "I love you more than all the N-arachidonoyl nonatriacontanoyl-CoA.",
+            "You are my favorite person to be divided with by.",
+            "I love you more than all the N-arachidonoyl tetracontanoyl-CoA.",
+            "You are my favorite person to multiply with.",
+            "I love you more than all the N-arachidonoyl hentetracontanoyl-CoA.",
+            "You are my favorite person to be multiplied with by.",
+            "I love you more than all the N-arachidonoyl dotetracontanoyl-CoA.",
+            "You are my favorite person to add to.",
+            "I love you more than all the N-arachidonoyl tritetracontanoyl-CoA.",
+            "You are my favorite person to be added to by.",
+            "I love you more than all the N-arachidonoyl tetratetracontanoyl-CoA.",
+            "You are my favorite person to subtract from.",
+            "I love you more than all the N-arachidonoyl pentatetracontanoyl-CoA.",
+            "You are my favorite person to be subtracted from by.",
+            "I love you more than all the N-arachidonoyl hexatetracontanoyl-CoA.",
+            "You are my favorite person to calculate with.",
+            "I love you more than all the N-arachidonoyl heptatetracontanoyl-CoA.",
+            "You are my favorite person to be calculated with by.",
+            "I love you more than all the N-arachidonoyl octatetracontanoyl-CoA.",
+            "You are my favorite person to measure with.",
+            "I love you more than all the N-arachidonoyl nonatetracontanoyl-CoA.",
+            "You are my favorite person to be measured with by.",
+            "I love you more than all the N-arachidonoyl pentacontanoyl-CoA.",
+            "You are my favorite person to weigh with.",
+            "I love you more than all the N-arachidonoyl henpentacontanoyl-CoA.",
+            "You are my favorite person to be weighed with by.",
+            "I love you more than all the N-arachidonoyl dopentacontanoyl-CoA.",
+            "You are my favorite person to count with.",
+            "I love you more than all the N-arachidonoyl tripentacontanoyl-CoA.",
+            "You are my favorite person to be counted with by.",
+            "I love you more than all the N-arachidonoyl tetrapentacontanoyl-CoA.",
+            "You are my favorite person to estimate with.",
+            "I love you more than all the N-arachidonoyl pentapentacontanoyl-CoA.",
+            "You are my favorite person to be estimated with by.",
+            "I love you more than all the N-arachidonoyl hexapentacontanoyl-CoA.",
+            "You are my favorite person to guess with.",
+            "I love you more than all the N-arachidonoyl heptapentacontanoyl-CoA.",
+            "You are my favorite person to be guessed with by.",
+            "I love you more than all the N-arachidonoyl octapentacontanoyl-CoA.",
+            "You are my favorite person to predict with.",
+            "I love you more than all the N-arachidonoyl nonapentacontanoyl-CoA.",
+            "You are my favorite person to be predicted with by.",
+            "I love you more than all the N-arachidonoyl hexacontanoyl-CoA.",
+            "You are my favorite person to forecast with.",
+            "I love you more than all the N-arachidonoyl henhexacontanoyl-CoA.",
+            "You are my favorite person to be forecasted with by.",
+            "I love you more than all the N-arachidonoyl dohexacontanoyl-CoA.",
+            "You are my favorite person to plan with (again).",
+            "I love you more than all the N-arachidonoyl trihexacontanoyl-CoA.",
+            "You are my favorite person to be planned with by.",
+            "I love you more than all the N-arachidonoyl tetrahexacontanoyl-CoA.",
+            "You are my favorite person to organize with.",
+            "I love you more than all the N-arachidonoyl pentahexacontanoyl-CoA.",
+            "You are my favorite person to be organized with by.",
+            "I love you more than all the N-arachidonoyl hexahexacontanoyl-CoA.",
+            "You are my favorite person to structure with.",
+            "I love you more than all the N-arachidonoyl heptahexacontanoyl-CoA.",
+            "You are my favorite person to be structured with by.",
+            "I love you more than all the N-arachidonoyl octahexacontanoyl-CoA.",
+            "You are my favorite person to systemize with.",
+            "I love you more than all the N-arachidonoyl nonahexacontanoyl-CoA.",
+            "You are my favorite person to be systemized with by.",
+            "I love you more than all the N-arachidonoyl heptacontanoyl-CoA.",
+            "You are my favorite person to coordinate with.",
+            "I love you more than all the N-arachidonoyl henheptacontanoyl-CoA.",
+            "You are my favorite person to be coordinated with by.",
+            "I love you more than all the N-arachidonoyl doheptacontanoyl-CoA.",
+            "You are my favorite person to manage with.",
+            "I love you more than all the N-arachidonoyl triheptacontanoyl-CoA.",
+            "You are my favorite person to be managed with by.",
+            "I love you more than all the N-arachidonoyl tetraheptacontanoyl-CoA.",
+            "You are my favorite person to administer with.",
+            "I love you more than all the N-arachidonoyl pentaheptacontanoyl-CoA.",
+            "You are my favorite person to be administered with by.",
+            "I love you more than all the N-arachidonoyl hexaheptacontanoyl-CoA.",
+            "You are my favorite person to direct with.",
+            "I love you more than all the N-arachidonoyl heptaheptacontanoyl-CoA.",
+            "You are my favorite person to be directed with by.",
+            "I love you more than all the N-arachidonoyl octaheptacontanoyl-CoA.",
+            "You are my favorite person to lead with.",
+            "I love you more than all the N-arachidonoyl nonaheptacontanoyl-CoA.",
+            "You are my favorite person to be led by.",
+            "I love you more than all the N-arachidonoyl octacontanoyl-CoA.",
+            "You are my favorite person to follow.",
+            "I love you more than all the N-arachidonoyl henoctacontanoyl-CoA",
+            "My love for you is deeper than the ocean and higher than the sky.",
+            "You are the reason I believe in soulmates.",
+            "Every time I see you, my heart skips a beat.",
+            "You are my greatest adventure.",
+            "I love you more than all the coffee in Seattle.",
+            "Your smile is my favorite thing in the world.",
+            "I fall in love with you more every day.",
+            "You are my happy place.",
+            "My love for you grows stronger with each passing moment.",
+            "You are the missing piece to my puzzle.",
+            "I love you to infinity and beyond.",
+            "You are my always and forever.",
+            "My heart belongs to you completely.",
+            "You are my dream come true.",
+            "I love you more than words can express.",
+            "You are my everything.",
+            "My love for you is eternal.",
+            "You are the light of my life.",
+            "I love you more than life itself.",
+            "You are my reason for being.",
+            "My love for you knows no bounds.",
+            "You are my soulmate.",
+            "I love you more than the sun loves the sky.",
+            "You are my perfect match.",
+            "My love for you is unconditional.",
+            "You are my greatest blessing.",
+            "I love you more than you'll ever know.",
+            "You are my heart's desire.",
+            "My love for you is endless.",
+            "You are my one and only.",
+            "I love you more than there are stars in the universe.",
+            "You are my forever love.",
+            "My love for you is pure and true.",
+            "You are my angel.",
+            "I love you more than chocolate loves milk.",
+            "You are my destiny.",
+            "My love for you is stronger than steel.",
+            "You are my miracle.",
+            "I love you more than pizza loves cheese.",
+            "You are my treasure.",
+            "My love for you is sweeter than honey.",
+            "You are my wish come true.",
+            "I love you more than the moon loves the tide.",
+            "You are my happiness.",
+            "My love for you is brighter than the sun.",
+            "You are my peace.",
+            "I love you more than rain loves the earth.",
+            "You are my comfort.",
+            "My love for you is warmer than a blanket.",
+            "You are my strength.",
+            "I love you more than birds love to fly.",
+            "You are my inspiration.",
+            "My love for you is deeper than the sea.",
+            "You are my motivation.",
+            "I love you more than fish love water.",
+            "You are my joy.",
+            "My love for you is higher than mountains.",
+            "You are my laughter.",
+            "I love you more than bees love flowers.",
+            "You are my sunshine.",
+            "My love for you is vast as the universe.",
+            "You are my moonlight.",
+            "I love you more than clouds love the sky.",
+            "You are my starlight.",
+            "My love for you is constant as the northern star.",
+            "You are my rainbow.",
+            "I love you more than butterflies love nectar.",
+            "You are my hope.",
+            "My love for you is gentle as a breeze.",
+            "You are my faith.",
+            "I love you more than rivers love to flow.",
+            "You are my love.",
+            "My love for you is fierce as a storm.",
+            "You are my life.",
+            "I love you more than trees love to grow.",
+            "You are my world.",
+            "My love for you is quiet as snow.",
+            "You are my universe.",
+            "I love you more than fire loves to burn.",
+            "You are my galaxy.",
+            "My love for you is loud as thunder.",
+            "You are my cosmos.",
+            "I love you more than earth loves to spin.",
+            "You are my eternity.",
+            "My love for you is soft as a whisper.",
+            "You are my infinity.",
+            "I love you more than time loves to pass.",
+            "You are my destiny.",
+            "My love for you is bold as a lion.",
+            "You are my fate.",
+            "I love you more than space loves to expand.",
+            "You are my karma.",
+            "My love for you is tender as a rose.",
+            "You are my serendipity.",
+            "I love you more than gravity loves to pull.",
+            "You are my luck.",
+            "My love for you is wild as the wind.",
+            "You are my fortune.",
+            "I love you more than magnets attract.",
+            "You are my blessing.",
+            "My love for you is calm as a lake.",
+            "You are my grace.",
+            "I love you more than electricity conducts.",
+            "You are my mercy.",
+            "My love for you is fast as light.",
+            "You are my compassion.",
+            "I love you more than sound travels.",
+            "You are my kindness.",
+            "My love for you is slow as molasses.",
+            "You are my generosity.",
+            "I love you more than light refracts.",
+            "You are my patience.",
+            "My love for you is clear as crystal.",
+            "You are my tolerance.",
+            "I love you more than colors blend.",
+            "You are my understanding.",
+            "My love for you is colorful as a rainbow.",
+            "You are my empathy.",
+            "I love you more than music harmonizes.",
+            "You are my sympathy.",
+            "My love for you is melodic as a song.",
+            "You are my loyalty.",
+            "I love you more than dance moves.",
+            "You are my devotion.",
+            "My love for you is rhythmic as a heartbeat.",
+            "You are my commitment.",
+            "I love you more than art inspires.",
+            "You are my dedication.",
+            "My love for you is artistic as a masterpiece.",
+            "You are my faithfulness.",
+            "I love you more than poetry rhymes.",
+            "You are my trust.",
+            "My love for you is poetic as a sonnet.",
+            "You are my honesty.",
+            "I love you more than stories unfold.",
+            "You are my integrity.",
+            "My love for you is narrative as a novel.",
+            "You are my sincerity.",
+            "I love you more than movies entertain.",
+            "You are my authenticity.",
+            "My love for you is cinematic as a film.",
+            "You are my transparency.",
+            "I love you more than games amuse.",
+            "You are my openness.",
+            "My love for you is playful as a game.",
+            "You are my vulnerability.",
+            "I love you more than puzzles challenge.",
+            "You are my courage.",
+            "My love for you is puzzling as a mystery.",
+            "You are my bravery.",
+            "I love you more than riddles intrigue.",
+            "You are my fearlessness.",
+            "My love for you is riddle-like.",
+            "You are my boldness.",
+            "I love you more than secrets keep.",
+            "You are my confidence.",
+            "My love for you is secretive.",
+            "You are my self-esteem.",
+            "I love you more than whispers carry.",
+            "You are my self-worth.",
+            "My love for you is whisper-soft.",
+            "You are my value.",
+            "I love you more than shouts echo.",
+            "You are my dignity.",
+            "My love for you is shout-loud.",
+            "You are my respect.",
+            "I love you more than silence speaks.",
+            "You are my honor.",
+            "My love for you is silent-deep.",
+            "You are my pride.",
+            "I love you more than noise disturbs.",
+            "You are my glory.",
+            "My love for you is noisy-bright.",
+            "You are my fame.",
+            "I love you more than echoes return.",
+            "You are my reputation.",
+            "My love for you is echoing-eternal.",
+            "You are my legacy.",
+            "I love you more than vibrations travel.",
+            "You are my heritage.",
+            "My love for you is vibrating-strong.",
+            "You are my ancestry.",
+            "I love you more than waves crash.",
+            "You are my future.",
+            "My love for you is wave-like.",
+            "You are my present.",
+            "I love you more than tides change.",
+            "You are my past.",
+            "My love for you is tidal-powerful.",
+            "You are my history.",
+            "I love you more than currents flow.",
+            "You are my memory.",
+            "My love for you is current-strong.",
+            "You are my recollection.",
+            "I love you more than oceans deep.",
+            "You are my remembrance.",
+            "My love for you is oceanic-vast.",
+            "You are my nostalgia.",
+            "I love you more than seas wide.",
+            "You are my sentiment.",
+            "My love for you is sea-wide.",
+            "You are my emotion.",
+            "I love you more than lakes calm.",
+            "You are my feeling.",
+            "My love for you is lake-calm.",
+            "You are my sensation.",
+            "I love you more than rivers long.",
+            "You are my perception.",
+            "My love for you is river-long.",
+            "You are my intuition.",
+            "I love you more than streams babble.",
+            "You are my instinct.",
+            "My love for you is stream-babbling.",
+            "You are my gut feeling.",
+            "I love you more than waterfalls fall.",
+            "You are my sixth sense.",
+            "My love for you is waterfall-mighty.",
+            "You are my awareness.",
+            "I love you more than geysers erupt.",
+            "You are my consciousness.",
+            "My love for you is geyser-hot.",
+            "You are my subconscious.",
+            "I love you more than springs bubble.",
+            "You are my unconscious.",
+            "My love for you is spring-fresh.",
+            "You are my psyche.",
+            "I love you more than wells deep.",
+            "You are my mind.",
+            "My love for you is well-deep.",
+            "You are my intellect.",
+            "I love you more than aquifers vast.",
+            "You are my intelligence.",
+            "My love for you is aquifer-vast.",
+            "You are my wisdom.",
+            "I love you more than glaciers move.",
+            "You are my knowledge.",
+            "My love for you is glacier-slow.",
+            "You are my understanding.",
+            "I love you more than icebergs float.",
+            "You are my comprehension.",
+            "My love for you is iceberg-large.",
+            "You are my insight.",
+            "I love you more than snowflakes unique.",
+            "You are my foresight.",
+            "My love for you is snowflake-unique.",
+            "You are my hindsight.",
+            "I love you more than hailstones fall.",
+            "You are my vision.",
+            "My love for you is hailstone-hard.",
+            "You are my dream.",
+            "I love you more than raindrops fall.",
+            "You are my fantasy.",
+            "My love for you is raindrop-pure.",
+            "You are my imagination.",
+            "I love you more than dewdrops sparkle.",
+            "You are my creativity.",
+            "My love for you is dewdrop-sparkling.",
+            "You are my innovation.",
+            "I love you more than mist rises.",
+            "You are my invention.",
+            "My love for you is mist-mysterious.",
+            "You are my discovery.",
+            "I love you more than fog envelops.",
+            "You are my exploration.",
+            "My love for you is fog-thick.",
+            "You are my adventure.",
+            "I love you more than clouds drift.",
+            "You are my journey.",
+            "My love for you is cloud-soft.",
+            "You are my voyage.",
+            "I love you more than storms rage.",
+            "You are my expedition.",
+            "My love for you is storm-wild.",
+            "You are my pilgrimage.",
+            "I love you more than lightning strikes.",
+            "You are my quest.",
+            "My love for you is lightning-fast.",
+            "You are my mission.",
+            "I love you more than thunder roars.",
+            "You are my purpose.",
+            "My love for you is thunder-loud.",
+            "You are my goal.",
+            "I love you more than tornadoes spin.",
+            "You are my objective.",
+            "My love for you is tornado-strong.",
+            "You are my aim.",
+            "I love you more than hurricanes blow.",
+            "You are my target.",
+            "My love for you is hurricane-powerful.",
+            "You are my destination.",
+            "I love you more than typhoons swirl.",
+            "You are my end point.",
+            "My love for you is typhoon-intense.",
+            "You are my finish line.",
+            "I love you more than cyclones rotate.",
+            "You are my completion.",
+            "My love for you is cyclone-fierce.",
+            "You are my perfection.",
+            "I love you more than monsoons pour.",
+            "You are my ideal.",
+            "My love for you is monsoon-heavy.",
+            "You are my standard.",
+            "I love you more than blizzards snow.",
+            "You are my benchmark.",
+            "My love for you is blizzard-cold.",
+            "You are my criterion.",
+            "I love you more than dust storms swirl.",
+            "You are my measure.",
+            "My love for you is dust storm-swirling.",
+            "You are my gauge.",
+            "I love you more than sandstorms blow.",
+            "You are my scale.",
+            "My love for you is sandstorm-abrasive.",
+            "You are my meter.",
+            "I love you more than heat waves scorch.",
+            "You are my ruler.",
+            "My love for you is heat wave-hot.",
+            "You are my compass.",
+            "I love you more than cold snaps freeze.",
+            "You are my guide.",
+            "My love for you is cold snap-cold.",
+            "You are my mentor.",
+            "I love you more than seasons change.",
+            "You are my teacher.",
+            "My love for you is season-constant.",
+            "You are my instructor.",
+            "I love you more than years pass.",
+            "You are my professor.",
+            "My love for you is year-long.",
+            "You are my tutor.",
+            "I love you more than decades turn.",
+            "You are my coach.",
+            "My love for you is decade-spanning.",
+            "You are my trainer.",
+            "I love you more than centuries roll.",
+            "You are my advisor.",
+            "My love for you is century-lasting.",
+            "You are my counselor.",
+            "I love you more than millennia pass.",
+            "You are my therapist.",
+            "My love for you is millennium-eternal.",
+            "You are my healer.",
+            "I love you more than eons evolve.",
+            "You are my doctor.",
+            "My love for you is eon-long.",
+            "You are my nurse.",
+            "I love you more than eras end.",
+            "You are my caregiver.",
+            "My love for you is era-defining.",
+            "You are my protector.",
+            "I love you more than ages pass.",
+            "You are my guardian.",
+            "My love for you is age-old.",
+            "You are my defender.",
+            "I love you more than periods close.",
+            "You are my champion.",
+            "My love for you is period-specific.",
+            "You are my hero.",
+            "I love you more than epochs change.",
+            "You are my savior.",
+            "My love for you is epoch-making.",
+            "You are my rescuer.",
+            "I love you more than cycles repeat.",
+            "You are my liberator.",
+            "My love for you is cycle-eternal.",
+            "You are my emancipator.",
+            "I love you more than orbits complete.",
+            "You are my redeemer.",
+            "My love for you is orbit-perfect.",
+            "You are my deliverer.",
+            "I love you more than rotations spin.",
+            "You are my messiah.",
+            "My love for you is rotation-steady.",
+            "You are my prophet.",
+            "I love you more than revolutions turn.",
+            "You are my sage.",
+            "My love for you is revolution-complete.",
+            "You are my oracle.",
+            "I love you more than evolutions progress.",
+            "You are my seer.",
+            "My love for you is evolution-natural.",
+            "You are my visionary.",
+            "I love you more than developments occur.",
+            "You are my futurist.",
+            "My love for you is development-ongoing.",
+            "You are my innovator.",
+            "I love you more than advancements happen.",
+            "You are my pioneer.",
+            "My love for you is advancement-steady.",
+            "You are my trailblazer.",
+            "I love you more than improvements made.",
+            "You are my explorer.",
+            "My love for you is improvement-continuous.",
+            "You are my discoverer.",
+            "I love you more than enhancements added.",
+            "You are my inventor.",
+            "My love for you is enhancement-better.",
+            "You are my creator.",
+            "I love you more than upgrades installed.",
+            "You are my maker.",
+            "My love for you is upgrade-superior.",
+            "You are my architect.",
+            "I love you more than updates released.",
+            "You are my designer.",
+            "My love for you is update-fresh.",
+            "You are my engineer.",
+            "I love you more than patches applied.",
+            "You are my builder.",
+            "My love for you is patch-fixing.",
+            "You are my constructor.",
+            "I love you more than fixes implemented.",
+            "You are my manufacturer.",
+            "I love you, Sarah. More than all these words combined could ever express."
+        ];
+        
+        let lineCounter = 0;
+        
+        function generateRomanticLine() {
+            const randomIndex = Math.floor(Math.random() * romanticLines.length);
+            const line = romanticLines[randomIndex];
+            document.getElementById('romanticLine').textContent = line;
+            lineCounter++;
+            document.getElementById('lineCounter').textContent = `You've seen ${lineCounter} romantic lines so far!`;
+            
+            // Add animation
+            const lineElement = document.getElementById('romanticLine');
+            lineElement.style.animation = 'none';
+            setTimeout(() => {
+                lineElement.style.animation = 'pulse 2s';
+            }, 10);
+        }
+        
+        // Initialize everything
+        function init() {
+            createILoveYouWall();
+            document.getElementById('generateRomanticLine').addEventListener('click', generateRomanticLine);
+            
+            // Generate first line automatically
+            setTimeout(generateRomanticLine, 1000);
+        }
+        
+        // Update timer immediately and then every second
+        updateTimer();
+        setInterval(updateTimer, 1000);
+        
+        // Initialize other features
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // Add random heart animation to the page occasionally
+        setInterval(() => {
+            const floatingHeart = document.createElement('div');
+            floatingHeart.className = 'heart';
+            floatingHeart.innerHTML = '<i class="fas fa-heart"></i>';
+            floatingHeart.style.position = 'fixed';
+            floatingHeart.style.left = Math.random() * 100 + 'vw';
+            floatingHeart.style.top = '100vh';
+            floatingHeart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            floatingHeart.style.color = '#ff6b8b';
+            floatingHeart.style.zIndex = '9999';
+            floatingHeart.style.pointerEvents = 'none';
+            document.body.appendChild(floatingHeart);
+            
+            const duration = Math.random() * 3 + 3;
+            floatingHeart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                { transform: `translateY(-100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+            });
+            
+            setTimeout(() => {
+                floatingHeart.remove();
+            }, duration * 1000);
+        }, 1500);
+        
+        // Add a special effect when clicking on the page
+        document.addEventListener('click', function(e) {
+            const clickHeart = document.createElement('div');
+            clickHeart.innerHTML = '<i class="fas fa-heart"></i>';
+            clickHeart.style.position = 'fixed';
+            clickHeart.style.left = e.clientX + 'px';
+            clickHeart.style.top = e.clientY + 'px';
+            clickHeart.style.fontSize = '20px';
+            clickHeart.style.color = '#ff6b8b';
+            clickHeart.style.zIndex = '9999';
+            clickHeart.style.pointerEvents = 'none';
+            clickHeart.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(clickHeart);
+            
+            clickHeart.animate([
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                { transform: 'translate(-50%, -100px) scale(1.5)', opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+            
+            setTimeout(() => {
+                clickHeart.remove();
+            }, 1000);
+        });
+        
+        // Update the title with romantic phrases
+        const romanticPhrases = [
+            "For Sarah - My Everything",
+            "For Sarah - I Love You Endlessly",
+            "For Sarah - Every Moment With You",
+            "For Sarah - My Heart Is Yours",
+            "For Sarah - Counting Every Second With You"
+        ];
+        
+        let phraseIndex = 0;
+        setInterval(() => {
+            document.title = romanticPhrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % romanticPhrases.length;
+        }, 3000);
+    </script>
+</body>
+</html>
